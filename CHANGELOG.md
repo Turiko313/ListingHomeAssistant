@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.2] - 2026-12-13
+
+### Fixed
+- Iterate device entries directly on current Home Assistant versions while keeping legacy registries compatible.
+
 ## [1.1.7] - 2025-12-30
 
 ### Fixed
@@ -33,7 +38,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Remove unused `logging` import from config_flow.py
-- Match EXACTLY the working Alarme Personnalisée integration structure
+- Match EXACTLY the working Alarme PersonnalisÃ©e integration structure
 - Minimal imports only (no logging in ConfigFlow)
 
 ## [1.1.3] - 2024-12-30
@@ -41,7 +46,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Use `config_entries.FlowResult` instead of `FlowResult` for proper type hinting
-- Match the working pattern from Alarme Personnalisée integration
+- Match the working pattern from Alarme PersonnalisÃ©e integration
 - Resolve "Invalid handler specified" error definitively
 
 ## [1.1.1] - 2024-12-30

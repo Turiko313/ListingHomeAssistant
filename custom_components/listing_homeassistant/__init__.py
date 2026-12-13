@@ -10,6 +10,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 
 from .const import DOMAIN, CONF_UPDATE_INTERVAL
+from .device_entries import iter_devices
 from .services import async_setup_services, async_unload_services
 from .download import async_setup_download_handler
 
@@ -107,7 +108,7 @@ class ListingDataUpdateCoordinator(DataUpdateCoordinator):
         devices_registry = device_registry.async_get(self.hass)
 
         # Get devices
-        for device in devices_registry.devices.values():
+        for device in iter_devices(devices_registry.devices):
             data["devices"].append({
                 "id": device.id,
                 "name": device.name_by_user or device.name,
