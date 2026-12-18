@@ -71,9 +71,9 @@ class ListingDownloadView(HomeAssistantView):
 
         try:
             yaml_content = await self.hass.async_add_executor_job(_dump_yaml)
-        except Exception as err:
-            _LOGGER.error("Failed to generate YAML: %s", err)
-            return web.Response(text=f"Export failed: {err}", status=500)
+        except Exception:
+            _LOGGER.error("Failed to generate YAML")
+            return web.Response(text="Export failed", status=500)
 
         return web.Response(
             body=yaml_content.encode('utf-8'),
